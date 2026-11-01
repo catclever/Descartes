@@ -39,19 +39,48 @@ module Descartes
           @tools << dt unless @tools.include?(dt)
         end
 
-        env_default = ENV["DEFAULT_LLM_PROFILE"]&.strip
-        effective_profile = if profile_name && !profile_name.to_s.strip.empty?
-                              profile_name.to_s.strip
-                            elsif env_default && !env_default.empty?
-                              env_default
-                            else
-                              "default"
-                            end
+        # 12-Factor App Zero-Config ENV direct drive support
+        env_base_url = ENV["LLM_BASE_URL"]&.strip || ENV["OPENAI_BASE_URL"]&.strip
+        env_base_url = nil if env_base_url&.empty?
 
-        # Initialize ruby_llm instance using profile name
-        llm_options = { profile_name: effective_profile, timeout: timeout, logger: @logger }
-        llm_options[:max_tokens] = max_tokens if max_tokens
-        @llm = RubyLLM::LLMService.new(**llm_options)
+        if env_base_url
+          env_model = ENV["LLM_MODEL"]&.strip || ENV["OPENAI_MODEL"]&.strip
+          env_key = ENV["LLM_API_KEY"]&.strip || ENV["OPENAI_API_KEY"]&.strip || "dummy"
+          env_format = ENV["LLM_FORMAT"]&.strip || "openai"
+
+          llm_options = {
+            base_url: env_base_url,
+            model: (env_model && !env_model.empty?) ? env_model : "default",
+            api_key: env_key,
+            format: env_format,
+            timeout: timeout,
+            logger: @logger
+          }
+          llm_options[:max_tokens] = max_tokens if max_tokens
+          @llm = RubyLLM::LLMService.new(**llm_options)
+        else
+          env_default = ENV["DEFAULT_LLM_PROFILE"]&.strip
+          effective_profile = if profile_name && !profile_name.to_s.strip.empty?
+                                profile_name.to_s.strip
+                              elsif env_default && !env_default.empty?
+                                env_default
+                              else
+                                "default"
+                              end
+
+          # Initialize ruby_llm instance using profile name
+          llm_options = { profile_name: effective_profile, timeout: timeout, logger: @logger }
+          llm_options[:max_tokens] = max_tokens if max_tokens
+
+          # Also allow overriding api_key or model via ENV if profile is loaded
+          env_key = ENV["LLM_API_KEY"]&.strip || ENV["OPENAI_API_KEY"]&.strip
+          llm_options[:api_key] = env_key if env_key && !env_key.empty?
+
+          env_model = ENV["LLM_MODEL"]&.strip || ENV["OPENAI_MODEL"]&.strip
+          llm_options[:model] = env_model if env_model && !env_model.empty?
+
+          @llm = RubyLLM::LLMService.new(**llm_options)
+        end
       end
 
       # The execution loop given a job context

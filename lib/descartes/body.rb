@@ -26,11 +26,22 @@ module Descartes
       @logger.level = Logger::INFO
 
       # Implicit default configs for the internal components
-      @engine_evaluator = RubyLLM::LLMService.new(
-        profile_name: "glm", # fallback default for conditions
+      evaluator_options = {
         temperature: 0.1,
         logger: @logger
-      )
+      }
+      env_base_url = ENV["LLM_BASE_URL"]&.strip || ENV["OPENAI_BASE_URL"]&.strip
+      if env_base_url && !env_base_url.empty?
+        evaluator_options[:base_url] = env_base_url
+        evaluator_options[:model] = ENV["LLM_MODEL"]&.strip || ENV["OPENAI_MODEL"]&.strip || "default"
+        evaluator_options[:api_key] = ENV["LLM_API_KEY"]&.strip || ENV["OPENAI_API_KEY"]&.strip || "dummy"
+        evaluator_options[:format] = ENV["LLM_FORMAT"]&.strip || "openai"
+      else
+        default_profile = ENV["DEFAULT_LLM_PROFILE"]&.strip
+        default_profile = "default" if default_profile.nil? || default_profile.empty?
+        evaluator_options[:profile_name] = default_profile
+      end
+      @engine_evaluator = RubyLLM::LLMService.new(**evaluator_options)
     end
 
     # DSL: Config block to define profiles
