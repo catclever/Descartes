@@ -1,7 +1,7 @@
 # Descartes
 
 [![Ruby](https://img.shields.io/badge/Language-Ruby-red.svg)](https://www.ruby-lang.org/)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![License](https://img.shields.io/badge/License-MIT--NC-orange.svg)](LICENSE.txt)
 [![Version](https://img.shields.io/badge/Version-0.2.0-green.svg)](lib/descartes/version.rb)
 
 **A lightweight, reactive Ruby framework and SDK for LLM Agent workflows.**
@@ -173,4 +173,4 @@ bundle exec rspec
 
 ## 📄 License
 
-Descartes is open-source software licensed under the [MIT License](LICENSE.txt).
+Descartes is licensed under the [MIT Non-Commercial License (MIT-NC)](LICENSE.txt). Commercial use requires explicit written permission from the copyright holder.
