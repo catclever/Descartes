@@ -11,7 +11,7 @@ Gem::Specification.new do |spec|
   spec.summary = "A Ruby framework for reactive LLM agent workflows."
   spec.description = "Descartes provides a tool and agent proxy framework to orchestrate LLM workflows and sandbox code execution."
   spec.homepage = "https://github.com/catclever/descartes"
-  spec.license = "MIT"
+  spec.license = "Nonstandard"
   spec.required_ruby_version = ">= 3.2.0"
 
   spec.metadata["allowed_push_host"] = "https://rubygems.org"
