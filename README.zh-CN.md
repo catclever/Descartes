@@ -1,7 +1,7 @@
 # Descartes (中文文档)
 
 [![Ruby](https://img.shields.io/badge/Language-Ruby-red.svg)](https://www.ruby-lang.org/)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![License](https://img.shields.io/badge/License-MIT--NC-orange.svg)](LICENSE.txt)
 [![Version](https://img.shields.io/badge/Version-0.2.0-green.svg)](lib/descartes/version.rb)
 
 **轻量、响应式的 Ruby LLM Agent 工作流框架与 SDK。**
@@ -108,4 +108,4 @@ bundle exec rspec
 
 ## 📄 开源许可证
 
-本项目基于 [MIT License](LICENSE.txt) 开源。
+本项目采用 [MIT-NC（非商用）许可证](LICENSE.txt)，商业使用需获得版权所有者书面授权。
